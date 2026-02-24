@@ -1,0 +1,64 @@
+{% extends "store/base.html" %}
+{% load static %}
+
+{% block title %}Товары{% endblock %}
+
+{% block content %}
+<h1>Товары</h1>
+
+{% if is_manager %}
+<form class="toolbar" method="get">
+    <input
+        class="input"
+        type="text"
+        name="q"
+        placeholder="Поиск по товарам"
+        value="{{ q }}"
+    />
+    <select class="select" name="supplier">
+        <option value="all"{% if supplier_id == "all" %} selected{% endif %}>Все поставщики</option>
+        {% for s in suppliers %}
+        <option value="{{ s.id }}"{% if supplier_id|add:"" == s.id|add:"" %} selected{% endif %}>{{ s.name }}</option>
+        {% endfor %}
+    </select>
+    <select class="select" name="sort">
+        <option value=""{% if not sort %} selected{% endif %}>Без сортировки</option>
+        <option value="stock_asc"{% if sort == "stock_asc" %} selected{% endif %}>Склад ↑</option>
+        <option value="stock_desc"{% if sort == "stock_desc" %} selected{% endif %}>Склад ↓</option>
+    </select>
+    <button class="btn" type="submit">Применить</button>
+    <a class="link" href="{% url 'product_list' %}">Сбросить</a>
+</form>
+{% endif %}
+
+<div class="grid">
+    {% for p in products %}
+    <div class="product{% if p.discount > 15 %} discount-high{% endif %}{% if p.stock == 0 %} out-of-stock{% endif %}">
+        <div class="img-wrap">
+            {% if p.image %}
+            <img src="{% static 'store/images/' %}{{ p.image }}" alt="{{ p.name }}" />
+            {% else %}
+            <img src="{% static 'store/images/picture.png' %}" alt="Нет фото" />
+            {% endif %}
+        </div>
+        <div class="info">
+            <div class="title">{{ p.name }}</div>
+            <div class="meta">{{ p.category.name }} · {{ p.manufacturer.name }}</div>
+            <div class="meta">Поставщик: {{ p.supplier.name }}</div>
+            <div class="meta">Ед.: {{ p.unit.name }} · На складе: {{ p.stock }}</div>
+            <div class="desc">{{ p.description }}</div>
+
+            <div class="price">
+                {% if p.discount > 0 %}
+                <span class="old">{{ p.price }} ₽</span>
+                <span class="new">{{ p.discounted_price }} ₽</span>
+                <span class="disc">-{{ p.discount }}%</span>
+                {% else %}
+                <span class="new">{{ p.price }} ₽</span>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,120 @@
+* {
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    font-family: "Times New Roman", serif;
+    background: #ffffff;
+    color: #000;
+}
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #7fff00;
+    padding: 12px 20px;
+}
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.logo {
+    width: 32px;
+    height: 32px;
+}
+.user {
+    font-size: 14px;
+}
+.link {
+    margin-left: 12px;
+    color: #000;
+    text-decoration: underline;
+}
+
+.main {
+    padding: 20px;
+}
+
+.card {
+    max-width: 360px;
+    padding: 20px;
+    border: 1px solid #ddd;
+    background: #fff;
+}
+.field {
+    margin-bottom: 12px;
+}
+.field input {
+    width: 100%;
+    padding: 6px;
+}
+.btn {
+    background: #00fa9a;
+    border: none;
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 16px;
+}
+.input,
+.select {
+    padding: 6px 8px;
+    border: 1px solid #ccc;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 16px;
+}
+.product {
+    border: 1px solid #ddd;
+    padding: 12px;
+    background: #fff;
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 12px;
+}
+.product.discount-high {
+    background: #2e8b57;
+    color: #fff;
+}
+.product.out-of-stock {
+    background: #add8e6;
+}
+
+.img-wrap img {
+    width: 120px;
+    height: auto;
+}
+.title {
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+.meta,
+.desc {
+    font-size: 13px;
+    margin-bottom: 4px;
+}
+.price {
+    margin-top: 8px;
+}
+.price .old {
+    color: red;
+    text-decoration: line-through;
+    margin-right: 8px;
+}
+.price .new {
+    color: #000;
+    font-weight: bold;
+}
+.price .disc {
+    margin-left: 6px;
+}

@@ -1,0 +1,22 @@
+{% extends "store/base.html" %}
+
+{% block title %}Вход{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Вход</h1>
+    <form method="post">
+        {% csrf_token %}
+        <div class="field">
+            {{ form.username.label_tag }}
+            {{ form.username }}
+        </div>
+        <div class="field">
+            {{ form.password.label_tag }}
+            {{ form.password }}
+        </div>
+        <button class="btn" type="submit">Войти</button>
+    </form>
+    <a class="link" href="{% url 'product_list' %}">Войти как гость</a>
+</div>
+{% endblock %}

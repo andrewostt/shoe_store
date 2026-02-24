@@ -1,0 +1,31 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+    <head>
+        <meta charset="utf-8" />
+        <title>{% block title %}ООО «Обувь»{% endblock %}</title>
+        <link rel="icon" href="{% static 'store/images/Icon.ico' %}" />
+        <link rel="stylesheet" href="{% static 'store/styles.css' %}" />
+    </head>
+    <body>
+        <header class="header">
+            <div class="brand">
+                <img
+                    class="logo"
+                    src="{% static 'store/images/Icon.png' %}"
+                    alt="Логотип"
+                />
+                <span>ООО «Обувь»</span>
+            </div>
+            <div class="user">
+                {% if profile %} {{ profile.full_name }} ({{ role_name }})
+                <a class="link" href="{% url 'logout' %}">Выйти</a>
+                {% else %} Гость
+                <a class="link" href="{% url 'login' %}">На экран входа</a>
+                {% endif %}
+            </div>
+        </header>
+
+        <main class="main">{% block content %}{% endblock %}</main>
+    </body>
+</html>
